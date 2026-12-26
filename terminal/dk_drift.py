@@ -65,7 +65,8 @@ def events(reports, universe):
 
 
 class Market:
-    def __init__(self, px):
+    def __init__(self, px, floor=FLOOR):
+        self.floor = floor
         count = {}
         for v in px.values():
             for d in v:
@@ -84,7 +85,7 @@ class Market:
         if i not in self._mem:
             med = {k: st.median(t[i - LOOK:i]) for k, t in self.turn.items() if i >= LOOK and self.close[k][i - LOOK]}
             rank = sorted(med, key=lambda k: -med[k])
-            self._mem[i] = set(rank[:TOP]), {k for k in rank[TOP:] if med[k] >= FLOOR}
+            self._mem[i] = set(rank[:TOP]), {k for k in rank[TOP:] if med[k] >= self.floor}
         return self._mem[i]
 
     def ret(self, k, a, b):
@@ -97,10 +98,10 @@ class Market:
         return None if own is None or len(rest) < 5 else own - st.mean(rest)
 
 
-def evaluate(m, ev, group=1):
+def evaluate(m, ev, group=1, cutoff=(16, 30)):
     out = []
     for k, t in ev:
-        d = t.date() if (t.hour, t.minute) < (16, 30) else t.date() + timedelta(1)
+        d = t.date() if (t.hour, t.minute) < cutoff else t.date() + timedelta(1)
         e = r.bisect_left(m.days, d.isoformat())
         if k not in m.close or not LOOK < e < len(m.days) - 1 or k not in m.groups(e)[group] or not m.turn[k][e]:
             continue

@@ -7,6 +7,7 @@ from unittest import mock
 import dk_drift as dk
 import insider as ins
 import insider_open as io_
+import nordic_drift as nd
 import research as r
 import server
 import sources as s
@@ -196,6 +197,16 @@ class DkDrift(unittest.TestCase):
         rep = [{"co": "A", "t": t} for t in ("2020-02-01 08:00:00", "2020-02-01 08:01:00", "2020-02-10 09:00:00",
                                              "2020-05-01 08:00:00")]
         self.assertEqual([t.month for _, t in dk.events(rep, {"A": "X"})], [2, 5])
+
+
+class Nordic(unittest.TestCase):
+    def test_verdict_needs_every_condition(self):
+        def res(mean, t=3, halves=(.01, .01)):
+            return {"main": {"mean": mean, "t_cluster": t}, "halves": [{"mean": h} for h in halves]}
+        good = [res(.01), res(.01)]
+        self.assertEqual(nd.verdict(res(.02), good), "BESTÅET")
+        for both, parts in ((res(.02, 1.9), good), (res(.02, 3, (.05, -.01)), good), (res(.02), [res(.03), res(-.01)])):
+            self.assertEqual(nd.verdict(both, parts), "DUMPET")
 
 
 if __name__ == "__main__":
