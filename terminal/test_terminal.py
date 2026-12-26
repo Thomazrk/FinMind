@@ -224,5 +224,31 @@ class IndexRemoval(unittest.TestCase):
         self.assertEqual(rows[0]["volume"], 9)
 
 
+class Guidance(unittest.TestCase):
+    def hit(self, adsh, kind):
+        return {"_id": adsh + ":ex99.htm", "_source": {"file_type": "EX-99.1", "ciks": ["1"], "file_date": "2026-11-02",
+                                                       "display_names": ["A CORP  (AAA)  (CIK 1)"]}, "kind": kind}
+
+    def ask(self, url, *_):
+        hits = []
+        for adsh, kind, word in (("1-26-1", "op", "raises"), ("1-26-2", "op", "raises"), ("1-26-2", "ned", "lowers"),
+                                 ("1-26-3", "ændret", "updates"), ("1-26-3", "ny", "provides"), ("1-26-4", "ny", "provides")):
+            if f"%22{word}+guidance%22" in url:
+                hits.append(self.hit(adsh, kind))
+        return {"hits": {"hits": hits, "total": {"value": len(hits)}}}
+
+    def test_direction_is_never_guessed(self):
+        with mock.patch.object(s, "fetch_json", self.ask), mock.patch.object(s, "_sec_rate"):
+            g = s.guidance("2026-11-01", "2026-11-07")
+        self.assertEqual({k: v["way"] for k, v in g.items()},
+                         {"1-26-1": "op", "1-26-2": "blandet", "1-26-3": "ændret", "1-26-4": "ny"})
+
+    def test_incomplete_search_is_an_error(self):
+        def down(url, *_):
+            raise s.SourceError("HTTP 429")
+        with mock.patch.object(s, "fetch_json", down), mock.patch.object(s, "_sec_rate"), self.assertRaises(s.SourceError):
+            s.guidance("2026-11-01", "2026-11-08")
+
+
 if __name__ == "__main__":
     unittest.main()

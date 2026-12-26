@@ -62,13 +62,13 @@ def news():
 def catch():
     """Regnskabsmeddelelser (8-K pkt. 2.02) fra MidCap-universet de seneste 7 dage, holdt op mod tærsklen."""
     end = date.today()
-    feed = s.sec_feed("8-K", (end - timedelta(7)).isoformat(), end.isoformat(), 20)
+    feed = s.sec_feed("8-K", (end - timedelta(7)).isoformat(), end.isoformat(), 99)
     uni, rows = set(universe("MDY")), []
     for r in feed["rows"]:
         ticks = {t.strip() for n in r["names"] for g in re.findall(r"\(([A-Z0-9\-., ]+)\)", n) for t in g.split(",")}
         hit = ticks & uni
         if hit and "2.02" in r["items"]:
-            rows.append({"symbol": hit.pop(), "date": r["date"], "items": r["items"], "url": r["url"]})
+            rows.append({"symbol": hit.pop(), "date": r["date"], "items": r["items"], "url": r["url"], "adsh": r["adsh"]})
 
     def detail(sym):
         fil = [f for f in s.filings(sym)["filings"] if f["form"] == "8-K" and "2.02" in f["items"].split(",")]
@@ -80,6 +80,16 @@ def catch():
         return {"accepted": fil[0]["accepted"] if fil else None, "surprise": last.get("surprisePercent"),
                 "quarter": last.get("quarter"), "actual": last.get("epsActual"), "est": last.get("epsEstimate")}
     ok, bad = s.many({r["symbol"]: (lambda r=r: detail(r["symbol"])) for r in rows})
+    try:
+        guide = s.guidance((end - timedelta(7)).isoformat(), end.isoformat())
+    except s.SourceError as e:
+        guide, bad["guidance"] = None, str(e)
+    for r in rows:
+        g = (guide or {}).get(r["adsh"])
+        r["guidance"] = "ukendt" if guide is None else g["way"] if g else None
+        r["url"] = g["url"] if g else r["url"]
+    if len(feed["rows"]) < feed["total"]:
+        bad["SEC"] = f"kun {len(feed['rows'])} af {feed['total']} meddelelser er læst"
     return {"scanned": len(feed["rows"]), "total": feed["total"], "down": bad,
             "rows": sorted(({**r, **ok.get(r["symbol"], {})} for r in rows), key=lambda r: r["date"], reverse=True)}
 

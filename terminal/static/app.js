@@ -82,6 +82,7 @@ function lineChart(el, series, { x = v => v, y = v => num(v), marks } = {}) {
   new ResizeObserver(draw).observe(box);
   if (series.length > 1) el.insertAdjacentHTML("beforeend", `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`);
 }
+const GUIDE = { op: "<b>Hævet</b>", ned: "<b>Sænket</b>", blandet: "<b>Blandet</b>", "ændret": "<b>Ændret, retning uklar</b>", ny: "Ny guidance", ukendt: "Ikke hentet" };
 const COL = ["#338ced", "#e76624", "#00a888"];
 
 function lwc(el) {
@@ -285,7 +286,7 @@ const FN = {
     el.insertAdjacentHTML("beforeend", src("Yahoo-luk. Merafkast mod benchmark i signalets retning, minus 0,20 %. Terminalens kontrolregning, ikke den officielle log"));
   }],
   FNG: ["Fangst til Test C", 0, async el => {
-    const d = await api("catch"); el.innerHTML = down(d.down) + `<p>Regnskabsmeddelelser fra universet på 7 dage: ${d.rows.length}. Gennemgået: ${num(d.scanned, 0)} 8-K. Hold listen op mod din egen aftenpoll.</p>` + table(["Modtaget (dansk tid)", "Symbol", "EPS", "Consensus", "Surprise", "EPS-tærskel", "8-K"], d.rows.map(r => row([r.accepted ? when(Date.parse(r.accepted) / 1000) : esc(r.date), esc(r.symbol), num(r.actual), num(r.est), r.surprise == null ? "–" : chg(r.surprise * 100, 1), r.surprise == null ? "Afventer tal" : Math.abs(r.surprise) >= .1 ? "<b>Over 10 %</b>" : "Under", `<a href="${link(r.url)}" target="_blank" rel="noopener">Åbn</a>`], r.symbol, "EE", 2)), 2) + src("SEC EDGAR og Yahoo. Aktuel MDY-liste, ikke din frosne. Consensus er set bagud, så listen udpeger kandidater og afgør ikke signaler");
+    const d = await api("catch"); el.innerHTML = down(d.down) + `<p>Regnskabsmeddelelser fra universet på 7 dage: ${d.rows.length}. Gennemgået: ${num(d.scanned, 0)} 8-K. Hold listen op mod din egen aftenpoll.</p>` + table(["Modtaget (dansk tid)", "Symbol", "EPS", "Consensus", "Surprise", "EPS-tærskel", "Guidance", "8-K"], d.rows.map(r => row([r.accepted ? when(Date.parse(r.accepted) / 1000) : esc(r.date), esc(r.symbol), num(r.actual), num(r.est), r.surprise == null ? "–" : chg(r.surprise * 100, 1), r.surprise == null ? "Afventer tal" : Math.abs(r.surprise) >= .1 ? "<b>Over 10 %</b>" : "Under", GUIDE[r.guidance] || "–", `<a href="${link(r.url)}" target="_blank" rel="noopener">Åbn</a>`], r.symbol, "EE", 2)), 2) + src("SEC EDGAR og Yahoo. Aktuel MDY-liste, ikke din frosne. Consensus er set bagud, så listen udpeger kandidater og afgør ikke signaler. Guidance er fundet på ordvalg i meddelelsen, ikke på tal: åbn den og regn selv efter mod dit snapshot. En streg er ikke bevis for, at guidance er uændret");
   }],
   AUD: ["Styrkeanalyse af Test C", 0, async el => {
     const a = await api("audit"), m = a.main["20"], w = a.power["20"], H = { 1: "1 dag", 5: "5 dage", 20: "20 dage" };

@@ -324,11 +324,70 @@ def sec_feed(forms, start, end, pages=6):
         for x in h["hits"]:
             s = x["_source"]
             out[s["adsh"]] = {"date": s["file_date"], "form": s["form"], "items": s.get("items") or [],
-                              "names": s["display_names"], "ciks": s["ciks"],
+                              "names": s["display_names"], "ciks": s["ciks"], "adsh": s["adsh"],
                               "url": f"https://www.sec.gov/Archives/edgar/data/{int(s['ciks'][0])}/{s['adsh'].replace('-', '')}/"}
         if (p + 1) * 100 >= h["total"]["value"]:
             break
     return {"total": h["total"]["value"], "rows": list(out.values()), "source": "SEC EDGAR"}
+
+
+VERBS = {"op": "raises raised raising increases increased increasing",
+         "ned": "lowers lowered lowering reduces reduced reducing cuts cutting withdraws withdrawing withdrew",
+         "ændret": "updates updated updating revises revised revising narrows narrowed narrowing",
+         "ny": "provides provided providing issues issued issuing introduces introduced introducing initiates initiated "
+               "initiating establishes established announces"}
+
+
+def guidance_phrases(kind, year):
+    what = ["guidance", "outlook", "annual guidance", "earnings guidance", "full year guidance", "full year outlook"]
+    what += [f"{a}{y}{b}" for y in (year, year + 1) for a, b in (("full year ", ""), ("fiscal ", ""), ("", " guidance"), ("", " outlook"))]
+    return [f'"{v} {p}{w}"' for v in VERBS[kind].split() for p in ("", "its ", "our ") for w in what]
+
+
+@cached(600)
+def guidance(start, end):
+    """8-K'er, hvor selskabet selv skriver, at guidance er ændret. Nøgle: SEC's sagsnummer.
+
+    Læser ordvalg, ikke tal: hverken størrelsen eller tærsklen på 5 % kan afgøres her. Rammer begge retninger,
+    bliver det 'blandet'. 'ændret' betyder, at retningen ikke fremgår af formuleringen. 'ny' er guidance uden ord om en
+    ændring, typisk årsguidance i januar og februar.
+    """
+    def ask(kind, phrases):
+        rows, at = [], 0
+        while True:
+            _sec_rate.wait()
+            q = {"q": " OR ".join(phrases), "forms": "8-K", "dateRange": "custom", "startdt": start, "enddt": end, "from": at}
+            url = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(q)
+            try:
+                h = fetch_json(url, SEC_UA)["hits"]
+            except SourceError as e:
+                if "HTTP 5" not in str(e):
+                    raise
+                time.sleep(2)  # SEC's søgning giver spredte serverfejl
+                h = fetch_json(url, SEC_UA)["hits"]
+            rows += h["hits"]
+            at += 100
+            if at >= h["total"]["value"] or not h["hits"]:
+                return kind, rows
+    jobs = {}
+    for kind in VERBS:
+        p = guidance_phrases(kind, int(end[:4]))
+        jobs |= {(kind, i): (lambda k=kind, x=p[i:i + 40]: ask(k, x)) for i in range(0, len(p), 40)}
+    ok, bad = many(jobs)
+    if bad:
+        raise SourceError(f"SEC-søgningen efter guidance er ufuldstændig: {next(iter(bad.values()))}")
+    out = {}
+    for kind, rows in ok.values():
+        for x in rows:
+            s, (adsh, doc) = x["_source"], x["_id"].split(":", 1)
+            r = out.setdefault(adsh, {"kinds": set(), "url": None, "date": s["file_date"], "names": s["display_names"]})
+            r["kinds"].add(kind)
+            if r["url"] is None or s.get("file_type") == "EX-99.1":
+                r["url"] = f"https://www.sec.gov/Archives/edgar/data/{int(s['ciks'][0])}/{adsh.replace('-', '')}/{doc}"
+    for r in out.values():
+        k = r.pop("kinds")
+        r["way"] = "blandet" if {"op", "ned"} <= k else next(x for x in VERBS if x in k)
+    return out
 
 
 # ---------------------------------------------------------------- Nyheder
