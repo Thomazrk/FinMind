@@ -41,8 +41,8 @@ def words(name):
     return {w for w in re.findall(r"[a-z0-9]+", name.lower()) if len(w) > 2 and w not in NOISE}
 
 
-def prices(sym):
-    d = s.yahoo("/v8/finance/chart/" + sym, crumb=False, period1=1561939200, period2=1798243200, interval="1d")
+def prices(sym, start=1561939200):
+    d = s.yahoo("/v8/finance/chart/" + sym, crumb=False, period1=start, period2=1798243200, interval="1d")
     x = (d["chart"]["result"] or [{}])[0]
     if not x.get("timestamp") or not x["indicators"].get("adjclose"):
         raise s.SourceError("ingen justerede kurser")

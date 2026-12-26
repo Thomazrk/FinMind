@@ -1,0 +1,1454 @@
+{
+"source": "Wikipedia, List of S&P 400 companies, revision 1393221377 (CC BY-SA 4.0)",
+"removed": [
+{
+"symbol": "CRK",
+"name": "Comstock Resources",
+"date": "2012-02-03"
+},
+{
+"symbol": "AM",
+"name": "American Greetings",
+"date": "2012-04-30"
+},
+{
+"symbol": "PCX",
+"name": "Patriot Coal",
+"date": "2012-06-29"
+},
+{
+"symbol": "RSH",
+"name": "RadioShack",
+"date": "2012-09-28"
+},
+{
+"symbol": "KFY",
+"name": "Korn/Ferry",
+"date": "2012-10-01"
+},
+{
+"symbol": "ESI",
+"name": "ITT Educational Services",
+"date": "2012-12-31"
+},
+{
+"symbol": "JEF",
+"name": "Jefferies Group",
+"date": "2013-02-28"
+},
+{
+"symbol": "NOG",
+"name": "Northern Oil & Gas",
+"date": "2013-05-01"
+},
+{
+"symbol": "KWK",
+"name": "Quicksilver Resources",
+"date": "2013-05-23"
+},
+{
+"symbol": "QLGC",
+"name": "QLogic",
+"date": "2013-06-21"
+},
+{
+"symbol": "FST",
+"name": "Forest Oil",
+"date": "2013-06-28"
+},
+{
+"symbol": "TLAB",
+"name": "Tellabs",
+"date": "2013-06-28"
+},
+{
+"symbol": "STRA",
+"name": "Strayer Education",
+"date": "2013-08-30"
+},
+{
+"symbol": "BKS",
+"name": "Barnes & Noble",
+"date": "2013-09-27"
+},
+{
+"symbol": "SCHL",
+"name": "Scholastic",
+"date": "2013-12-20"
+},
+{
+"symbol": "ACI",
+"name": "Arch Coal",
+"date": "2013-12-20"
+},
+{
+"symbol": "RGS",
+"name": "Regis",
+"date": "2013-12-20"
+},
+{
+"symbol": "AINV",
+"name": "Apollo Investment",
+"date": "2014-02-28"
+},
+{
+"symbol": "MATX",
+"name": "Matson",
+"date": "2014-03-21"
+},
+{
+"symbol": "ANR",
+"name": "Alpha Natural Resources",
+"date": "2014-04-30"
+},
+{
+"symbol": "UAA",
+"name": "Under Armour",
+"date": "2014-04-30"
+},
+{
+"symbol": "UTIW",
+"name": "UTi Worldwide",
+"date": "2014-05-28"
+},
+{
+"symbol": "BGC",
+"name": "General Cable",
+"date": "2014-05-30"
+},
+{
+"symbol": "MATW",
+"name": "Matthews International",
+"date": "2014-05-30"
+},
+{
+"symbol": "BOBE",
+"name": "Bob Evans Farms",
+"date": "2014-06-06"
+},
+{
+"symbol": "MASI",
+"name": "Masimo",
+"date": "2014-06-20"
+},
+{
+"symbol": "BCO",
+"name": "The Brink's Company",
+"date": "2014-06-20"
+},
+{
+"symbol": "GHL",
+"name": "Greenhill & Co.",
+"date": "2014-06-30"
+},
+{
+"symbol": "FNF",
+"name": "Fidelity National Financial",
+"date": "2014-06-30"
+},
+{
+"symbol": "WABC",
+"name": "Westamerica Bancorporation",
+"date": "2014-09-19"
+},
+{
+"symbol": "BBG",
+"name": "Bill Barrett Corporation",
+"date": "2014-09-30"
+},
+{
+"symbol": "UVV",
+"name": "Universal",
+"date": "2014-10-31"
+},
+{
+"symbol": "ADTN",
+"name": "ADTRAN",
+"date": "2014-10-31"
+},
+{
+"symbol": "CVEO",
+"name": "Civeo",
+"date": "2014-12-16"
+},
+{
+"symbol": "CLF",
+"name": "Cliffs Natural Resources",
+"date": "2015-04-24"
+},
+{
+"symbol": "WIN",
+"name": "Windstream",
+"date": "2015-06-01"
+},
+{
+"symbol": "SMTC",
+"name": "Semtech",
+"date": "2015-06-30"
+},
+{
+"symbol": "BTU",
+"name": "Peabody Energy",
+"date": "2015-06-30"
+},
+{
+"symbol": "HSC",
+"name": "Harsco",
+"date": "2015-06-30"
+},
+{
+"symbol": "UNT",
+"name": "Unit Corp",
+"date": "2015-07-01"
+},
+{
+"symbol": "ROVI",
+"name": "Rovi",
+"date": "2015-11-18"
+},
+{
+"symbol": "APOL",
+"name": "Apollo Education",
+"date": "2015-11-30"
+},
+{
+"symbol": "SUNE",
+"name": "SunEdison",
+"date": "2016-04-04"
+},
+{
+"symbol": "RRD",
+"name": "RR Donnelley",
+"date": "2016-09-27"
+},
+{
+"symbol": "ANF",
+"name": "Abercrombie & Fitch",
+"date": "2016-10-03"
+},
+{
+"symbol": "GES",
+"name": "Guess? Inc",
+"date": "2016-11-01"
+},
+{
+"symbol": "ASNA",
+"name": "Ascena Retail Group",
+"date": "2016-11-10"
+},
+{
+"symbol": "RH",
+"name": "Restoration Hardware",
+"date": "2017-02-03"
+},
+{
+"symbol": "FOSL",
+"name": "Fossil Group",
+"date": "2017-03-20"
+},
+{
+"symbol": "DNR",
+"name": "Denbury Resources",
+"date": "2017-03-20"
+},
+{
+"symbol": "VSTO",
+"name": "Vista Outdoor",
+"date": "2017-03-20"
+},
+{
+"symbol": "WETF",
+"name": "WisdomTree Investments",
+"date": "2017-03-29"
+},
+{
+"symbol": "WDR",
+"name": "Waddell & Reed",
+"date": "2017-04-28"
+},
+{
+"symbol": "NE",
+"name": "Noble Corporation",
+"date": "2017-05-16"
+},
+{
+"symbol": "TIME",
+"name": "Time Inc.",
+"date": "2017-06-02"
+},
+{
+"symbol": "JCP",
+"name": "J. C. Penney",
+"date": "2017-06-02"
+},
+{
+"symbol": "CHS",
+"name": "Chico's FAS",
+"date": "2017-07-19"
+},
+{
+"symbol": "FCN",
+"name": "FTI Consulting",
+"date": "2017-08-08"
+},
+{
+"symbol": "FTR",
+"name": "Frontier Communications",
+"date": "2017-12-06"
+},
+{
+"symbol": "DF",
+"name": "Dean Foods",
+"date": "2018-03-19"
+},
+{
+"symbol": "AVP",
+"name": "Avon Products",
+"date": "2018-03-19"
+},
+{
+"symbol": "OMI",
+"name": "Owens & Minor",
+"date": "2018-03-19"
+},
+{
+"symbol": "WPG",
+"name": "Washington Prime Group",
+"date": "2018-05-01"
+},
+{
+"symbol": "KN",
+"name": "Knowles Corporation",
+"date": "2018-05-02"
+},
+{
+"symbol": "DDD",
+"name": "3D Systems",
+"date": "2018-05-10"
+},
+{
+"symbol": "ENDP",
+"name": "Endo International",
+"date": "2018-06-18"
+},
+{
+"symbol": "CTB",
+"name": "Cooper Tire & Rubber Co.",
+"date": "2018-06-18"
+},
+{
+"symbol": "UNFI",
+"name": "United Natural Foods",
+"date": "2018-11-12"
+},
+{
+"symbol": "SPN",
+"name": "Superior Energy Services",
+"date": "2018-11-14"
+},
+{
+"symbol": "NBR",
+"name": "Nabors Industries",
+"date": "2018-12-10"
+},
+{
+"symbol": "GPOR",
+"name": "Gulfport Energy Corp",
+"date": "2018-12-12"
+},
+{
+"symbol": "DRQ",
+"name": "Dril-Quip",
+"date": "2019-02-04"
+},
+{
+"symbol": "BIG",
+"name": "Big Lots",
+"date": "2019-03-18"
+},
+{
+"symbol": "DO",
+"name": "Diamond Offshore Drilling",
+"date": "2019-03-18"
+},
+{
+"symbol": "PBI",
+"name": "Pitney Bowes",
+"date": "2019-04-03"
+},
+{
+"symbol": "RLGY",
+"name": "Realogy",
+"date": "2019-06-04"
+},
+{
+"symbol": "SM",
+"name": "SM Energy",
+"date": "2019-07-09"
+},
+{
+"symbol": "INGN",
+"name": "Inogen",
+"date": "2019-09-18"
+},
+{
+"symbol": "SIG",
+"name": "Signet Jewelers Ltd",
+"date": "2019-09-23"
+},
+{
+"symbol": "RRC",
+"name": "Range Resources Corp",
+"date": "2019-09-23"
+},
+{
+"symbol": "TUP",
+"name": "Tupperware Brands Corp",
+"date": "2019-09-23"
+},
+{
+"symbol": "MIK",
+"name": "The Michaels Companies",
+"date": "2019-09-23"
+},
+{
+"symbol": "QEP",
+"name": "QEP Resources",
+"date": "2019-09-23"
+},
+{
+"symbol": "VAL",
+"name": "Valaris Limited",
+"date": "2019-09-23"
+},
+{
+"symbol": "MDR",
+"name": "McDermott International",
+"date": "2019-09-23"
+},
+{
+"symbol": "CARS",
+"name": "Cars.com",
+"date": "2019-09-23"
+},
+{
+"symbol": "MNK",
+"name": "Mallinckrodt",
+"date": "2019-09-23"
+},
+{
+"symbol": "CPE",
+"name": "Callon Petroleum",
+"date": "2019-09-26"
+},
+{
+"symbol": "OII",
+"name": "Oceaneering International",
+"date": "2019-10-30"
+},
+{
+"symbol": "CVET",
+"name": "Covetrus",
+"date": "2019-10-30"
+},
+{
+"symbol": "PLT",
+"name": "Plantronics",
+"date": "2019-12-10"
+},
+{
+"symbol": "OAS",
+"name": "Oasis Petroleum",
+"date": "2019-12-13"
+},
+{
+"symbol": "SWN",
+"name": "Southwestern Energy",
+"date": "2019-12-13"
+},
+{
+"symbol": "GVA",
+"name": "Granite Construction",
+"date": "2019-12-13"
+},
+{
+"symbol": "UNIT",
+"name": "Uniti Group",
+"date": "2019-12-17"
+},
+{
+"symbol": "SKT",
+"name": "Tanger Factory Outlet Centers",
+"date": "2020-01-21"
+},
+{
+"symbol": "GDOT",
+"name": "Green Dot Corp",
+"date": "2020-01-31"
+},
+{
+"symbol": "ALEX",
+"name": "Alexander & Baldwin",
+"date": "2020-02-07"
+},
+{
+"symbol": "CHK",
+"name": "Chesapeake Energy",
+"date": "2020-02-27"
+},
+{
+"symbol": "CLB",
+"name": "Core Laboratories",
+"date": "2020-04-27"
+},
+{
+"symbol": "MDP",
+"name": "Meredith Corp",
+"date": "2020-04-27"
+},
+{
+"symbol": "PTEN",
+"name": "Patterson-UTI Energy",
+"date": "2020-05-26"
+},
+{
+"symbol": "DHC",
+"name": "Diversified Healthcare Trust",
+"date": "2020-05-27"
+},
+{
+"symbol": "DDS",
+"name": "Dillard's",
+"date": "2020-06-22"
+},
+{
+"symbol": "DNOW",
+"name": "DNOW Inc.",
+"date": "2020-06-22"
+},
+{
+"symbol": "CAKE",
+"name": "Cheesecake Factory",
+"date": "2020-06-22"
+},
+{
+"symbol": "REZI",
+"name": "Resideo Technologies",
+"date": "2020-06-22"
+},
+{
+"symbol": "BBBY",
+"name": "Bed Bath & Beyond",
+"date": "2020-06-22"
+},
+{
+"symbol": "MTDR",
+"name": "Matador Resources",
+"date": "2020-06-22"
+},
+{
+"symbol": "MDRX",
+"name": "Allscripts Healthcare Solutions",
+"date": "2020-06-22"
+},
+{
+"symbol": "EAT",
+"name": "Brinker International",
+"date": "2020-06-25"
+},
+{
+"symbol": "DLX",
+"name": "Deluxe Corporation",
+"date": "2020-08-03"
+},
+{
+"symbol": "CRS",
+"name": "Carpenter Technology",
+"date": "2020-08-03"
+},
+{
+"symbol": "CXW",
+"name": "CoreCivic",
+"date": "2020-08-17"
+},
+{
+"symbol": "RIG",
+"name": "Transocean",
+"date": "2020-09-21"
+},
+{
+"symbol": "PBF",
+"name": "PBF Energy",
+"date": "2020-09-21"
+},
+{
+"symbol": "ATI",
+"name": "Allegheny Technologies",
+"date": "2020-09-21"
+},
+{
+"symbol": "CLI",
+"name": "Mack-Cali Realty",
+"date": "2020-09-21"
+},
+{
+"symbol": "SBH",
+"name": "Sally Beauty Holdings",
+"date": "2020-10-05"
+},
+{
+"symbol": "GEO",
+"name": "GEO Group",
+"date": "2020-11-13"
+},
+{
+"symbol": "MD",
+"name": "Mednax",
+"date": "2020-11-13"
+},
+{
+"symbol": "AMCX",
+"name": "AMC Networks",
+"date": "2020-12-02"
+},
+{
+"symbol": "PBH",
+"name": "Prestige Brands",
+"date": "2021-01-29"
+},
+{
+"symbol": "HNI",
+"name": "HNI Corporation",
+"date": "2021-02-16"
+},
+{
+"symbol": "EPC",
+"name": "Edgewell Personal Care",
+"date": "2021-03-22"
+},
+{
+"symbol": "OI",
+"name": "O-I Glass",
+"date": "2021-03-30"
+},
+{
+"symbol": "IDCC",
+"name": "InterDigital",
+"date": "2021-04-12"
+},
+{
+"symbol": "UFS",
+"name": "Domtar",
+"date": "2021-04-20"
+},
+{
+"symbol": "GNW",
+"name": "Genworth Financial",
+"date": "2021-05-03"
+},
+{
+"symbol": "AVNS",
+"name": "Avanos Medical",
+"date": "2021-05-17"
+},
+{
+"symbol": "SVC",
+"name": "Service Properties Trust",
+"date": "2021-06-04"
+},
+{
+"symbol": "ATGE",
+"name": "Adtalem Global Education",
+"date": "2021-07-07"
+},
+{
+"symbol": "STRA",
+"name": "Strategic Education, Inc.",
+"date": "2021-08-03"
+},
+{
+"symbol": "INT",
+"name": "World Fuel Services",
+"date": "2021-08-04"
+},
+{
+"symbol": "CNK",
+"name": "Cinemark Holdings",
+"date": "2021-08-30"
+},
+{
+"symbol": "TRMK",
+"name": "Trustmark Corporation",
+"date": "2021-08-30"
+},
+{
+"symbol": "THS",
+"name": "TreeHouse Foods",
+"date": "2021-09-03"
+},
+{
+"symbol": "LGND",
+"name": "Ligand Pharmaceuticals",
+"date": "2021-09-07"
+},
+{
+"symbol": "WW",
+"name": "WW International",
+"date": "2021-09-20"
+},
+{
+"symbol": "HCSG",
+"name": "Healthcare Services Group",
+"date": "2021-09-20"
+},
+{
+"symbol": "TREE",
+"name": "LendingTree",
+"date": "2021-10-22"
+},
+{
+"symbol": "NTCT",
+"name": "NetScout Systems",
+"date": "2021-11-05"
+},
+{
+"symbol": "EBS",
+"name": "Emergent BioSolutions",
+"date": "2021-11-30"
+},
+{
+"symbol": "KAR",
+"name": "KAR Auction Services",
+"date": "2021-12-02"
+},
+{
+"symbol": "TR",
+"name": "Tootsie Roll",
+"date": "2021-12-20"
+},
+{
+"symbol": "TDS",
+"name": "Telephone and Data Systems",
+"date": "2021-12-20"
+},
+{
+"symbol": "NKTR",
+"name": "Nektar Therapeutics",
+"date": "2021-12-20"
+},
+{
+"symbol": "CMP",
+"name": "Compass Minerals",
+"date": "2022-02-01"
+},
+{
+"symbol": "JACK",
+"name": "Jack in the Box",
+"date": "2022-02-03"
+},
+{
+"symbol": "UE",
+"name": "Urban Edge Properties",
+"date": "2022-02-18"
+},
+{
+"symbol": "CRNC",
+"name": "Cerence",
+"date": "2022-03-14"
+},
+{
+"symbol": "PRG",
+"name": "PROG Holdings",
+"date": "2022-04-06"
+},
+{
+"symbol": "TPH",
+"name": "Tri Pointe Homes",
+"date": "2022-05-03"
+},
+{
+"symbol": "TRN",
+"name": "Trinity Industries",
+"date": "2022-06-21"
+},
+{
+"symbol": "YELP",
+"name": "Yelp",
+"date": "2022-06-21"
+},
+{
+"symbol": "URBN",
+"name": "Urban Outfitters",
+"date": "2022-06-21"
+},
+{
+"symbol": "RAMP",
+"name": "LiveRamp",
+"date": "2022-06-21"
+},
+{
+"symbol": "APPS",
+"name": "Digital Turbine",
+"date": "2022-06-29"
+},
+{
+"symbol": "SIX",
+"name": "Six Flags",
+"date": "2022-07-26"
+},
+{
+"symbol": "HPP",
+"name": "Hudson Pacific Properties",
+"date": "2022-09-19"
+},
+{
+"symbol": "MCY",
+"name": "Mercury General",
+"date": "2022-09-19"
+},
+{
+"symbol": "AEO",
+"name": "American Eagle Outfitters",
+"date": "2022-09-19"
+},
+{
+"symbol": "MTX",
+"name": "Minerals Technologies",
+"date": "2022-09-19"
+},
+{
+"symbol": "HAIN",
+"name": "Hain Celestial Group",
+"date": "2022-10-03"
+},
+{
+"symbol": "MLKN",
+"name": "MillerKnoll",
+"date": "2022-10-18"
+},
+{
+"symbol": "BFH",
+"name": "Bread Financial",
+"date": "2022-11-02"
+},
+{
+"symbol": "NUS",
+"name": "Nu Skin Enterprises",
+"date": "2022-12-01"
+},
+{
+"symbol": "SABR",
+"name": "Sabre",
+"date": "2022-12-01"
+},
+{
+"symbol": "SMTC",
+"name": "Semtech",
+"date": "2022-12-19"
+},
+{
+"symbol": "NUVA",
+"name": "NuVasive",
+"date": "2022-12-19"
+},
+{
+"symbol": "RXO",
+"name": "RXO",
+"date": "2023-01-05"
+},
+{
+"symbol": "SLG",
+"name": "SL Green Realty",
+"date": "2023-03-20"
+},
+{
+"symbol": "CBRL",
+"name": "Cracker Barrel",
+"date": "2023-03-20"
+},
+{
+"symbol": "VSAT",
+"name": "Viasat",
+"date": "2023-03-20"
+},
+{
+"symbol": "WAFD",
+"name": "WaFd, Inc.",
+"date": "2023-03-20"
+},
+{
+"symbol": "DY",
+"name": "Dycom Industries",
+"date": "2023-03-20"
+},
+{
+"symbol": "KMT",
+"name": "Kennametal",
+"date": "2023-03-20"
+},
+{
+"symbol": "JBGS",
+"name": "JBG Smith",
+"date": "2023-03-20"
+},
+{
+"symbol": "PEB",
+"name": "Pebblebrook Hotel Trust",
+"date": "2023-03-20"
+},
+{
+"symbol": "HBI",
+"name": "Hanesbrands",
+"date": "2023-03-20"
+},
+{
+"symbol": "TNDM",
+"name": "Tandem Diabetes Care",
+"date": "2023-03-20"
+},
+{
+"symbol": "PACW",
+"name": "PacWest Bancorp",
+"date": "2023-04-05"
+},
+{
+"symbol": "BOH",
+"name": "Bank of Hawaii",
+"date": "2023-06-01"
+},
+{
+"symbol": "NAVI",
+"name": "Navient",
+"date": "2023-06-19"
+},
+{
+"symbol": "SITM",
+"name": "SiTime",
+"date": "2023-06-19"
+},
+{
+"symbol": "MAC",
+"name": "Macerich",
+"date": "2023-06-19"
+},
+{
+"symbol": "VSXY",
+"name": "Victoria's Secret",
+"date": "2023-06-19"
+},
+{
+"symbol": "DEI",
+"name": "Douglas Emmett",
+"date": "2023-06-19"
+},
+{
+"symbol": "FULT",
+"name": "Fulton Financial Corporation",
+"date": "2023-06-19"
+},
+{
+"symbol": "NGVT",
+"name": "Ingevity Corp.",
+"date": "2023-06-19"
+},
+{
+"symbol": "SPWR",
+"name": "SunPower",
+"date": "2023-06-19"
+},
+{
+"symbol": "WLY",
+"name": "John Wiley & Sons",
+"date": "2023-06-19"
+},
+{
+"symbol": "DAN",
+"name": "Dana Incorporated",
+"date": "2023-06-19"
+},
+{
+"symbol": "MRCY",
+"name": "Mercury Systems",
+"date": "2023-08-21"
+},
+{
+"symbol": "STAA",
+"name": "STAAR Surgical",
+"date": "2023-08-22"
+},
+{
+"symbol": "HE",
+"name": "Hawaiian Electric Industries",
+"date": "2023-09-18"
+},
+{
+"symbol": "FL",
+"name": "Foot Locker",
+"date": "2023-09-18"
+},
+{
+"symbol": "JBLU",
+"name": "JetBlue",
+"date": "2023-09-18"
+},
+{
+"symbol": "TRIP",
+"name": "Tripadvisor",
+"date": "2023-09-18"
+},
+{
+"symbol": "HIW",
+"name": "Highwoods Properties",
+"date": "2023-09-18"
+},
+{
+"symbol": "XRX",
+"name": "Xerox",
+"date": "2023-09-18"
+},
+{
+"symbol": "ENR",
+"name": "Energizer",
+"date": "2023-09-18"
+},
+{
+"symbol": "CATY",
+"name": "Cathay Bank",
+"date": "2023-09-18"
+},
+{
+"symbol": "SXT",
+"name": "Sensient Technologies",
+"date": "2023-09-18"
+},
+{
+"symbol": "PZZA",
+"name": "Papa John's",
+"date": "2023-09-18"
+},
+{
+"symbol": "OMCL",
+"name": "Omnicell",
+"date": "2023-09-18"
+},
+{
+"symbol": "KSS",
+"name": "Kohl's",
+"date": "2023-10-03"
+},
+{
+"symbol": "VICR",
+"name": "Vicor",
+"date": "2023-10-20"
+},
+{
+"symbol": "ENV",
+"name": "Envestnet",
+"date": "2023-11-07"
+},
+{
+"symbol": "ACIW",
+"name": "ACI Worldwide",
+"date": "2023-11-13"
+},
+{
+"symbol": "ICUI",
+"name": "ICU Medical",
+"date": "2023-11-30"
+},
+{
+"symbol": "WOR",
+"name": "Worthington Industries",
+"date": "2023-11-30"
+},
+{
+"symbol": "MODG",
+"name": "Topgolf Callaway Brands",
+"date": "2023-12-18"
+},
+{
+"symbol": "VSTS",
+"name": "Vestis",
+"date": "2023-12-18"
+},
+{
+"symbol": "VYX",
+"name": "NCR Voyix",
+"date": "2024-01-02"
+},
+{
+"symbol": "PDCO",
+"name": "Patterson Companies",
+"date": "2024-01-05"
+},
+{
+"symbol": "CALX",
+"name": "Calix",
+"date": "2024-03-18"
+},
+{
+"symbol": "MPW",
+"name": "Medical Properties Trust",
+"date": "2024-03-18"
+},
+{
+"symbol": "RUN",
+"name": "Sunrun",
+"date": "2024-04-01"
+},
+{
+"symbol": "NARI",
+"name": "Inari Medical",
+"date": "2024-04-01"
+},
+{
+"symbol": "FOXF",
+"name": "Fox Factory",
+"date": "2024-04-03"
+},
+{
+"symbol": "CABO",
+"name": "Cable One",
+"date": "2024-04-22"
+},
+{
+"symbol": "WERN",
+"name": "Werner Enterprises",
+"date": "2024-06-24"
+},
+{
+"symbol": "IART",
+"name": "Integra LifeSciences",
+"date": "2024-06-24"
+},
+{
+"symbol": "PENN",
+"name": "Penn Entertainment",
+"date": "2024-06-24"
+},
+{
+"symbol": "GO",
+"name": "Grocery Outlet",
+"date": "2024-06-24"
+},
+{
+"symbol": "LEG",
+"name": "Leggett & Platt",
+"date": "2024-06-24"
+},
+{
+"symbol": "HTZ",
+"name": "Hertz",
+"date": "2024-06-24"
+},
+{
+"symbol": "QDEL",
+"name": "QuidelOrtho",
+"date": "2024-07-26"
+},
+{
+"symbol": "MP",
+"name": "MP Materials",
+"date": "2024-09-23"
+},
+{
+"symbol": "PGNY",
+"name": "Progyny",
+"date": "2024-09-23"
+},
+{
+"symbol": "ADNT",
+"name": "Adient",
+"date": "2024-09-23"
+},
+{
+"symbol": "WOLF",
+"name": "Wolfspeed",
+"date": "2024-09-23"
+},
+{
+"symbol": "HELE",
+"name": "Helen of Troy Limited",
+"date": "2024-09-23"
+},
+{
+"symbol": "ZD",
+"name": "Ziff Davis",
+"date": "2024-09-23"
+},
+{
+"symbol": "TGNA",
+"name": "Tegna Inc.",
+"date": "2024-09-23"
+},
+{
+"symbol": "MDU",
+"name": "MDU Resources",
+"date": "2024-10-11"
+},
+{
+"symbol": "AZTA",
+"name": "Azenta",
+"date": "2024-11-25"
+},
+{
+"symbol": "VSH",
+"name": "Vishay Intertechnology",
+"date": "2024-12-23"
+},
+{
+"symbol": "CRI",
+"name": "Carter's",
+"date": "2024-12-23"
+},
+{
+"symbol": "ENOV",
+"name": "Enovis",
+"date": "2025-01-14"
+},
+{
+"symbol": "ARWR",
+"name": "Arrowhead Pharmaceuticals",
+"date": "2025-01-27"
+},
+{
+"symbol": "CC",
+"name": "Chemours",
+"date": "2025-03-24"
+},
+{
+"symbol": "TDC",
+"name": "Teradata",
+"date": "2025-03-24"
+},
+{
+"symbol": "NEOG",
+"name": "Neogen",
+"date": "2025-03-24"
+},
+{
+"symbol": "SRPT",
+"name": "Sarepta Therapeutics",
+"date": "2025-09-02"
+},
+{
+"symbol": "MAN",
+"name": "ManpowerGroup",
+"date": "2025-09-22"
+},
+{
+"symbol": "ACHC",
+"name": "Acadia Healthcare",
+"date": "2025-09-22"
+},
+{
+"symbol": "WEN",
+"name": "Wendy's",
+"date": "2025-09-22"
+},
+{
+"symbol": "WU",
+"name": "Western Union",
+"date": "2025-10-06"
+},
+{
+"symbol": "UAA",
+"name": "Under Armour",
+"date": "2025-12-22"
+},
+{
+"symbol": "POWI",
+"name": "Power Integrations",
+"date": "2025-12-22"
+},
+{
+"symbol": "PRGO",
+"name": "Perrigo",
+"date": "2025-12-22"
+},
+{
+"symbol": "IRDM",
+"name": "Iridium Communications",
+"date": "2025-12-22"
+},
+{
+"symbol": "VAC",
+"name": "Marriott Vacations Worldwide",
+"date": "2025-12-22"
+},
+{
+"symbol": "NSP",
+"name": "Insperity",
+"date": "2025-12-22"
+},
+{
+"symbol": "GTM",
+"name": "ZoomInfo",
+"date": "2026-03-23"
+},
+{
+"symbol": "ASGN",
+"name": "ASGN Inc.",
+"date": "2026-03-23"
+},
+{
+"symbol": "KMPR",
+"name": "Kemper Corporation",
+"date": "2026-03-23"
+},
+{
+"symbol": "FLO",
+"name": "Flowers Foods",
+"date": "2026-05-18"
+},
+{
+"symbol": "BRBR",
+"name": "BellRing Brands",
+"date": "2026-06-22"
+},
+{
+"symbol": "COTY",
+"name": "Coty",
+"date": "2026-06-22"
+},
+{
+"symbol": "CNXC",
+"name": "Concentrix",
+"date": "2026-06-22"
+},
+{
+"symbol": "BLKB",
+"name": "Blackbaud",
+"date": "2026-06-22"
+},
+{
+"symbol": "GT",
+"name": "Goodyear Tire & Rubber",
+"date": "2026-07-06"
+},
+{
+"symbol": "SAM",
+"name": "Boston Beer Company",
+"date": "2026-09-21"
+},
+{
+"symbol": "CPRI",
+"name": "Capri Holdings",
+"date": "2026-09-21"
+},
+{
+"symbol": "OLN",
+"name": "Olin Corporation",
+"date": "2026-10-06"
+},
+{
+"symbol": "WHR",
+"name": "Whirlpool Corporation",
+"date": "2026-12-21"
+}
+],
+"excluded": [
+{
+"symbol": "NDN",
+"name": "99¢ Only Stores",
+"date": "2012-01-13",
+"why": "opkøbt"
+},
+{
+"symbol": "SUG",
+"name": "Southern Union",
+"date": "2012-03-26",
+"why": "opkøbt"
+},
+{
+"symbol": "RAH",
+"name": "Ralcorp",
+"date": "2013-01-29",
+"why": "opkøbt"
+},
+{
+"symbol": "VCI",
+"name": "Valassis Communications",
+"date": "2014-01-31",
+"why": "opkøbt"
+},
+{
+"symbol": "MCRS",
+"name": "MICROS Systems",
+"date": "2014-09-03",
+"why": "opkøbt"
+},
+{
+"symbol": "URS",
+"name": "URS",
+"date": "2014-10-17",
+"why": "opkøbt"
+},
+{
+"symbol": "SCOR",
+"name": "comScore",
+"date": "2017-02-13",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "CSC",
+"name": "Computer Sciences Corp.",
+"date": "2017-04-04",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "HLS",
+"name": "HealthSouth",
+"date": "2018-01-02",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "WR",
+"name": "Westar Energy (renamed Evergy)",
+"date": "2018-06-05",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "LPNT",
+"name": "LifePoint Health Inc.",
+"date": "2018-11-06",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "EGN",
+"name": "Energen",
+"date": "2018-12-03",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "BID",
+"name": "Sotheby's",
+"date": "2019-10-03",
+"why": "opkøbt"
+},
+{
+"symbol": "GWR",
+"name": "Genesee & Wyoming",
+"date": "2019-12-26",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "LPT",
+"name": "Liberty Property Trust",
+"date": "2020-01-29",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "CY",
+"name": "Cypress Semiconductor",
+"date": "2020-04-13",
+"why": "ikke en nedrykning"
+},
+{
+"symbol": "LNW",
+"name": "Light & Wonder",
+"date": "2025-11-13",
+"why": "ikke en nedrykning"
+}
+]
+}
