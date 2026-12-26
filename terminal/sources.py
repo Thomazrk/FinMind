@@ -313,6 +313,17 @@ def filings(ticker):
         for i in range(len(r["form"]))]}
 
 
+def sec_search(q):
+    """EDGAR fuldtekstsøgning. Tjenesten giver spredte serverfejl, så de prøves igen."""
+    for wait in (2, 5, None):
+        try:
+            return fetch_json("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(q), SEC_UA)["hits"]
+        except SourceError as e:
+            if "HTTP 5" not in str(e) or wait is None:
+                raise
+            time.sleep(wait)
+
+
 @cached(300)
 def sec_feed(forms, start, end, pages=6):
     """Dagens indberetninger på tværs af alle selskaber via EDGAR fuldtekstsøgning."""
@@ -320,7 +331,7 @@ def sec_feed(forms, start, end, pages=6):
     for p in range(pages):
         _sec_rate.wait()
         q = {"q": "", "forms": forms, "dateRange": "custom", "startdt": start, "enddt": end, "from": p * 100}
-        h = fetch_json("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(q), SEC_UA)["hits"]
+        h = sec_search(q)
         for x in h["hits"]:
             s = x["_source"]
             out[s["adsh"]] = {"date": s["file_date"], "form": s["form"], "items": s.get("items") or [],
@@ -357,14 +368,7 @@ def guidance(start, end):
         while True:
             _sec_rate.wait()
             q = {"q": " OR ".join(phrases), "forms": "8-K", "dateRange": "custom", "startdt": start, "enddt": end, "from": at}
-            url = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(q)
-            try:
-                h = fetch_json(url, SEC_UA)["hits"]
-            except SourceError as e:
-                if "HTTP 5" not in str(e):
-                    raise
-                time.sleep(2)  # SEC's søgning giver spredte serverfejl
-                h = fetch_json(url, SEC_UA)["hits"]
+            h = sec_search(q)
             rows += h["hits"]
             at += 100
             if at >= h["total"]["value"] or not h["hits"]:

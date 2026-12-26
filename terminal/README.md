@@ -30,3 +30,9 @@ Tilføj `SPSM` (SmallCap 600) eller `SPY` (S&P 500) for at køre samme regel på
 - Terminalen kan ikke sende ordrer og lytter kun på din egen maskine.
 
 Test: `python3 -m unittest test_terminal`. Grafer: TradingView Lightweight Charts (Apache-2.0, `static/vendor`).
+
+## Test E: Claude som analytiker
+
+`analyst.py` finder nye regnskaber fra MidCap 400 på PR Newswire, lægger en sagsmappe til hvert og bogfører Claudes
+beslutning før indgangskursen. Fiktive penge; programmet kan ikke sende ordrer. Reglen står øverst i filen og er frosset
+26-12-2026. Loggen ligger ikke i dette offentlige repo.

@@ -1,9 +1,13 @@
 """Kør: python3 -m unittest test_terminal   (ingen netadgang nødvendig)"""
+import json
 import math
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest import mock
 
+import analyst as an
 import blend
 import dk_drift as dk
 import index_drift as ix
@@ -324,6 +328,56 @@ class Blend(unittest.TestCase):
         self.assertAlmostEqual(a["alpha_year"], .12, 2)
         self.assertAlmostEqual(a["beta"], 1.5, 1)
         self.assertLess(abs(blend.alpha([2 * v + e for v, e in zip(x, noise)], x)["t"]), 2)
+
+
+class Analyst(unittest.TestCase):
+    CO = {"OGS": "ONE Gas Inc.", "ONON": "ONE Holdings Corp", "AGCO": "AGCO Corporation"}
+
+    def test_finds_reports_not_previews(self):
+        titles = ["ONE Gas Announces Third Quarter 2026 Financial Results", "AGCO to Report Third Quarter Results", "AGCO declares dividend",
+                  "AGCO Reports Third Quarter Results", "OneMain Reports Third Quarter Results"]
+        items = [{"title": x, "url": str(i), "published": str(i)} for i, x in enumerate(titles)]
+        self.assertEqual({x["symbol"]: x["url"] for x in an.find(items, self.CO, set())}, {"OGS": "0", "AGCO": "3"})
+        self.assertEqual(len(an.find(items, self.CO, {"0"})), 1)
+        self.assertTrue(an.is_report("AGCO Reports Third Quarter Results and Declares Dividend"))
+        self.assertFalse(an.is_report("AGCO Announces Quarterly Dividend"))
+
+    def book(self, decision, minutes=5):
+        now = datetime(2027, 1, 20, 17, tzinfo=timezone.utc)
+        case = {"symbol": "AGCO", "title": "x", "url": "u", "published": "p", "surprise": .2, "analysts": 3}
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "cases.json").write_text(json.dumps({"prepared": now.isoformat(), "all": ["u", "v"], "cases": [case]}))
+            (Path(d) / "decisions.json").write_text(json.dumps({"AGCO": decision}))
+            log = {"cases": [], "skipped": []}
+            an.book(log, Path(d), "m", now + timedelta(minutes=minutes))
+            return log
+
+    def test_books_only_consistent_and_fresh_decisions(self):
+        good = {"side": "SHORT", "chance": 40, "why": "engangspost"}
+        self.assertEqual(self.book(good)["skipped"], ["v"])
+        for bad, m in (({**good, "chance": 60}, 5), ({**good, "side": "KØB"}, 5), ({**good, "why": " "}, 5), (good, 200)):
+            with self.assertRaises(SystemExit):
+                self.book(bad, m)
+
+    def test_settles_from_first_close_after_booking_and_ignores_live_price(self):
+        days = [(datetime(2027, 1, 1) + timedelta(n)).date().isoformat() for n in range(60)]
+        px = {"AGCO": {d: 100 - max(0, n - 19) for n, d in enumerate(days)}, "MDY": {d: 50 for d in days}}
+        log = self.book({"side": "SHORT", "chance": 40, "why": "x"})
+        an.settle(log, datetime(2027, 1, 25, 17, tzinfo=timezone.utc), px.get)
+        self.assertEqual((log["cases"][0]["entry"], log["cases"][0]["5"]), ("2027-01-20", None))
+        an.settle(log, datetime(2027, 2, 25, 17, tzinfo=timezone.utc), px.get)
+        self.assertAlmostEqual(an.result(log["cases"])["mean"], .20 - .002)
+        self.assertAlmostEqual(an.eps_rule(log["cases"])["mean"], -.20 - .002)
+
+    def test_verdict_falls_once_at_goal(self):
+        x = [{"side": "LONG", "20": .02 + n % 3 / 100, "entry": f"2027-{n // 28 + 1:02}-{n % 28 + 1:02}", "surprise": -.2} for n in range(101)]
+        self.assertEqual(an.judge({"cases": x[:99]}), "Kører")
+        log = {"cases": x[:100]}
+        self.assertEqual(an.judge(log), "BESTÅET")
+        log["cases"] = [{**q, "20": -q["20"]} for q in x]
+        self.assertEqual(an.judge(log), "BESTÅET")
+        self.assertEqual(an.judge({"cases": [{**q, "20": -q["20"]} for q in x]}), "STOPPET: gav tab")
+        self.assertEqual(an.judge({"cases": [{**x[0], "20": None}] + x}), "Kører")
 
 
 if __name__ == "__main__":
