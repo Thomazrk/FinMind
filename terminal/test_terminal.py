@@ -4,6 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest import mock
 
+import insider as ins
 import research as r
 import server
 import sources as s
@@ -102,6 +103,52 @@ class Api(unittest.TestCase):
                     s, "summary", return_value={"incomeStatementHistory": {"incomeStatementHistory": inc}}):
                 self.assertEqual(s.fundamentals("TESTX")["rows"][1]["v"], [want])
         s._cache.clear()
+
+
+class Insider(unittest.TestCase):
+    def b(self, day, who, pub, value=20_000):
+        return {"day": day, "who": who, "pub": pub and pub + "T22:00:00Z", "value": value}
+
+    def test_cluster_visible_only_after_second_disclosure(self):
+        got = ins.signals([self.b("2026-03-02", "A", "2026-03-10"), self.b("2026-03-05", "B", "2026-03-06")])
+        self.assertEqual([g["pub"][:10] for g in got], ["2026-03-10"])
+
+    def test_same_person_small_far_or_undated_is_no_cluster(self):
+        a = self.b("2026-03-02", "A", "2026-03-03")
+        for other in (self.b("2026-03-05", "A", "2026-03-06"), self.b("2026-03-05", "B", "2026-03-06", 5_000),
+                      self.b("2026-05-05", "B", "2026-05-06"), self.b("2026-03-05", "B", None)):
+            self.assertEqual(ins.signals([a, other]), [])
+
+    def test_pause(self):
+        rows = [self.b("2026-03-02", "A", "2026-03-03"), self.b("2026-03-03", "B", "2026-03-04"),
+                self.b("2026-03-20", "C", "2026-03-21")]
+        self.assertEqual(len(ins.signals(rows)), 1)
+
+    def test_disclosure_uses_latest_match_and_never_guesses(self):
+        f = [{"report": "2026-03-02", "accepted": "2026-03-03T21:00:00Z"},
+             {"report": "2026-03-02", "accepted": "2026-03-04T21:00:00Z"},
+             {"report": "2026-02-01", "accepted": "2026-03-05T21:00:00Z"}]
+        self.assertEqual(ins.disclosed("2026-03-02", f), "2026-03-04T21:00:00Z")
+        self.assertIsNone(ins.disclosed("2026-06-01", f))
+
+    def test_purchases_filters_awards_and_pure_owners(self):
+        def t(text, rel, who="A"):
+            return {"transactionText": text, "filerRelation": rel, "filerName": who, "startDate": 1772409600, "value": 6000}
+        got = ins.purchases([t("Purchase at price 1", "Director"), t("Purchase at price 2", "Director"),
+                             t("Stock Award(Grant)", "Director", "B"),
+                             t("Purchase at price 1", "Beneficial Owner of more than 10% of a Class of Security", "C")])
+        self.assertEqual([(g["who"], g["value"]) for g in got], [("A", 12000)])
+
+    def test_control_removes_common_rebound(self):
+        days = [f"2026-{m:02d}-{d:02d}" for m in range(1, 13) for d in range(1, 29)]
+        flat = {d: 100.0 for d in days}
+        reb = {d: (100.0 if i < 100 else 60.0 if i < 135 else 90.0) for i, d in enumerate(days)}
+        cut = days[125]
+        stocks = {"SPY": {"fund": None, "px": flat}, **{f"P{i}": {"fund": "SPY", "px": reb, "buys": []} for i in range(5)},
+                  "X": {"fund": "SPY", "px": reb, "buys": [self.b(cut, "A", cut), self.b(cut, "B", cut)]}}
+        x = ins.evaluate(stocks)[0]
+        self.assertAlmostEqual(x["idx60"], .5 - ins.COST)
+        self.assertAlmostEqual(x["ctl60"], -ins.COST)
 
 
 if __name__ == "__main__":
