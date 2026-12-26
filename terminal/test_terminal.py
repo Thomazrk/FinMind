@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 import dk_drift as dk
+import index_drift as ix
 import insider as ins
 import insider_open as io_
 import nordic_drift as nd
@@ -207,6 +208,20 @@ class Nordic(unittest.TestCase):
         self.assertEqual(nd.verdict(res(.02), good), "BESTÅET")
         for both, parts in ((res(.02, 1.9), good), (res(.02, 3, (.05, -.01)), good), (res(.02), [res(.03), res(-.01)])):
             self.assertEqual(nd.verdict(both, parts), "DUMPET")
+
+
+class IndexRemoval(unittest.TestCase):
+    def test_entry_is_after_forced_sale_and_bad_tickers_are_missing(self):
+        days = [(datetime(2024, 1, 1) + timedelta(n)).date().isoformat() for n in range(200)]
+        flat = {"name": "Fund", "px": {d: [100, 1] for d in days}}
+        jump = {"name": "Alpha Corp", "px": {d: [50 if n < 30 else 40 if n == 30 else 44, 9 if n == 29 else 1]
+                                             for n, d in enumerate(days)}}
+        ev = [{"symbol": k, "name": n, "date": days[30]} for k, n in (("A", "Alpha"), ("B", "Beta"), ("C", "Gone"))]
+        rows, missing = ix.evaluate(ev, {"IWC": flat, "IJR": flat, "A": jump, "B": jump})
+        self.assertEqual([x["symbol"] for x in missing], ["B", "C"])
+        self.assertAlmostEqual(rows[0]["IWC"][60], .10)
+        self.assertAlmostEqual(rows[0]["day0"], -.20)
+        self.assertEqual(rows[0]["volume"], 9)
 
 
 if __name__ == "__main__":
