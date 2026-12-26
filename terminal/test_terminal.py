@@ -11,6 +11,7 @@ import insider_open as io_
 import momentum as mo
 import nordic_drift as nd
 import nordic_momentum as nm
+import paper_d as pd_
 import research as r
 import server
 import sources as s
@@ -284,6 +285,34 @@ class NordicMomentum(unittest.TestCase):
                 e = v.ends["dk"][15]
                 m.close[k][e + 1:] = [1.0] * (len(m.close[k]) - e - 1)
         self.assertEqual(u.rank(15), v.rank(15))
+
+
+class PaperD(unittest.TestCase):
+    def test_books_before_the_trade_once_and_matches_simulation(self):
+        full, log = NordicMomentum().universe(), {"signals": [], "periods": [], "spreads": []}
+        px = {n: {k: {d: [c, 1e9 if k >= "S20" else 1e7] for d, c in zip(m.days, m.close[k])} for k in m.close} for n, m in full.m.items()}
+        with mock.patch.object(pd_, "FIRST", "2021-03"):
+            for day in ("2021-04-01", "2021-04-01", "2021-04-08", "2021-05-01", "2021-05-08", "2021-06-01", "2021-06-08", "2021-06-08"):
+                u = nm.Universe({n: {k: {d: x for d, x in v.items() if d < day} for k, v in q.items()} for n, q in px.items()})
+                pd_.step(log, u, px["dk"]["S00"], datetime.fromisoformat(day))
+        self.assertEqual([(x["month"], x["late"]) for x in log["signals"]], [("2021-03", False), ("2021-04", False), ("2021-05", False)])
+        hold = {full.months.index(x["month"]): {tuple(k) for k in x["hold"]} for x in log["signals"]}
+        want = [x - 2 * c * nm.SIDE for _, x, _, _, c in nm.simulate(full, hold)][:2]
+        for a, b in zip(log["periods"], want, strict=True):
+            self.assertAlmostEqual(a["excess"], b)
+
+    def test_verdict_is_final_and_log_is_sealed(self):
+        p = [{"excess": -.003, "late": False}] * 24
+        log = {"signals": [1], "periods": p, "spreads": []}
+        self.assertIn("for lavt", pd_.verdict(log))
+        log["periods"] = p + [{"excess": .5, "late": False}]
+        self.assertIn("for lavt", pd_.verdict(log))
+        self.assertEqual(pd_.verdict({"signals": [1], "periods": p[:23], "spreads": []}), "Kører")
+        a = pd_.seal(log)
+        log["sha"] = a
+        self.assertEqual(pd_.seal(log), a)
+        log["periods"][0]["excess"] = .01
+        self.assertNotEqual(pd_.seal(log), a)
 
 
 if __name__ == "__main__":

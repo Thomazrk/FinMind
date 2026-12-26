@@ -25,6 +25,7 @@ Tilføj `SPSM` (SmallCap 600) eller `SPY` (S&P 500) for at køre samme regel på
 - SEC beder automatiske klienter om kontaktinfo. Sæt selv miljøvariablen `SEC_USER_AGENT`, hvis du vil oplyse den.
 - `FNG` finder guidance på ordvalg via SEC's fuldtekstsøgning og læser ikke tallene. Tærsklen på 5 % skal du selv kontrollere.
 - `python3 momentum.py` regner momentum i Europa og USA på Kenneth Frenchs porteføljer, hvor afnoterede aktier er med.
+- `python3 paper_d.py log.json` kører Test D, en automatisk paper-handel. Den kan ikke sende ordrer og bogfører aldrig samme måned to gange.
 - Consensus i `EE`, `FNG` og `AUD` er set bagud og erstatter aldrig snapshots fra før publicering.
 - Terminalen kan ikke sende ordrer og lytter kun på din egen maskine.
 
