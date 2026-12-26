@@ -10,6 +10,7 @@ import insider as ins
 import insider_open as io_
 import momentum as mo
 import nordic_drift as nd
+import nordic_momentum as nm
 import research as r
 import server
 import sources as s
@@ -259,6 +260,30 @@ class Momentum(unittest.TestCase):
         x = mo.excess(port, {"202001": [.01, 0, 0, .002], "202002": [.01, 0, 0, .002]})
         self.assertEqual(list(x), ["202001"])
         self.assertAlmostEqual(x["202001"], (.19 + .24) / 2 - .012 - .0007)
+
+
+class NordicMomentum(unittest.TestCase):
+    def universe(self):
+        start = datetime(2020, 1, 1)
+        days = [(start + timedelta(n)).date().isoformat() for n in range(800)]
+        px = {f"S{k:02}": {d: [100 * (1 + k / 1e5) ** n, 1e9 if k >= 20 else 1e7] for n, d in enumerate(days)} for k in range(30)}
+        return nm.Universe({n: px for n in nm.MARKETS})
+
+    def test_winners_are_bought_small_only_and_traded_a_day_late(self):
+        u = self.universe()
+        hold = u.hold(.8, .6)
+        self.assertEqual({k for n, k in hold[12] if n == "dk"}, {"S16", "S17", "S18", "S19"})
+        rows = nm.simulate(u, hold)
+        self.assertTrue(all(x[1] > 0 for x in rows))
+        self.assertEqual([x[4] for x in rows][1:], [0] * (len(rows) - 1))
+
+    def test_future_prices_do_not_change_the_signal(self):
+        u, v = self.universe(), self.universe()
+        for m in v.m.values():
+            for k in m.close:
+                e = v.ends["dk"][15]
+                m.close[k][e + 1:] = [1.0] * (len(m.close[k]) - e - 1)
+        self.assertEqual(u.rank(15), v.rank(15))
 
 
 if __name__ == "__main__":
