@@ -24,6 +24,7 @@ Tilføj `SPSM` (SmallCap 600) eller `SPY` (S&P 500) for at køre samme regel på
 - Yahoo er uofficiel, kan være forsinket og kan ændre sig uden varsel. Egnet til research, ikke til handel.
 - SEC beder automatiske klienter om kontaktinfo. Sæt selv miljøvariablen `SEC_USER_AGENT`, hvis du vil oplyse den.
 - `FNG` finder guidance på ordvalg via SEC's fuldtekstsøgning og læser ikke tallene. Tærsklen på 5 % skal du selv kontrollere.
+- `python3 momentum.py` regner momentum i Europa og USA på Kenneth Frenchs porteføljer, hvor afnoterede aktier er med.
 - Consensus i `EE`, `FNG` og `AUD` er set bagud og erstatter aldrig snapshots fra før publicering.
 - Terminalen kan ikke sende ordrer og lytter kun på din egen maskine.
 
