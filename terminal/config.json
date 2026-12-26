@@ -1,0 +1,19 @@
+{
+  "monitor": ["^OMXC25", "^MID", "^GSPC", "NOVO-B.CO", "DSV.CO", "GMAB.CO", "MAERSK-B.CO", "DEMANT.CO", "DFDS.CO", "HLUN-B.CO", "KBH", "MDY", "EURDKK=X", "USDDKK=X", "BZ=F", "GC=F", "^VIX", "^TNX"],
+  "lists": {
+    "DK": ["NOVO-B.CO", "DSV.CO", "MAERSK-B.CO", "DANSKE.CO", "NSIS-B.CO", "VWS.CO", "ORSTED.CO", "CARL-B.CO", "COLO-B.CO", "GMAB.CO", "PNDORA.CO", "DEMANT.CO", "TRYG.CO", "ISS.CO", "GN.CO", "ROCK-B.CO", "AMBU-B.CO", "JYSK.CO", "RBREW.CO", "BAVA.CO", "FLS.CO", "ZEAL.CO", "NKT.CO", "RILBA.CO", "ALMB.CO", "DFDS.CO", "HLUN-B.CO", "DNORD.CO", "NETC.CO", "ALK-B.CO"],
+    "SEKTOR": ["XLK", "XLF", "XLV", "XLY", "XLC", "XLI", "XLP", "XLE", "XLU", "XLRE", "XLB"]
+  },
+  "indices": {
+    "Norden": ["^OMXC25", "^OMX", "OSEBX.OL", "^OMXH25"],
+    "Europa": ["^STOXX50E", "^GDAXI", "^FTSE", "^FCHI"],
+    "USA": ["^GSPC", "^NDX", "^DJI", "^MID", "^RUT", "^VIX"],
+    "Asien": ["^N225", "^HSI", "000001.SS", "^KS11", "^AXJO", "^BSESN"]
+  },
+  "commodities": {
+    "Energi": ["BZ=F", "CL=F", "NG=F", "TTF=F"],
+    "Metaller": ["GC=F", "SI=F", "HG=F"],
+    "Landbrug": ["ZW=F", "ZC=F", "KC=F"],
+    "Fragt": ["BDRY", "MAERSK-B.CO", "DNORD.CO", "DFDS.CO"]
+  }
+}

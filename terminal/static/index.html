@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research-terminal</title>
+<meta name="claude:search" content="A dense dark market terminal with a command line and four panels, similar to a Bloomberg terminal. Type a symbol and a function code to open charts, financials, earnings, options, news, macro and research test status. Works with keyboard only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Research-terminal</h1>
+  <form id="cmdform" autocomplete="off">
+    <label for="cmd" class="sr">Kommando</label>
+    <input id="cmd" type="text" placeholder="Symbol og funktion, fx KBH GP eller WEI" spellcheck="false" autocapitalize="characters" role="combobox" aria-expanded="false" aria-controls="sug">
+    <button>GO</button>
+    <ul id="sug" role="listbox" hidden></ul>
+  </form>
+  <div id="clock"></div>
+</header>
+<nav id="keys" aria-label="Funktioner"></nav>
+<p id="snapnote" hidden></p>
+<main id="grid"></main>
+<footer id="tape" aria-label="Kursbånd"></footer>
+<script src="vendor/lightweight-charts-5.0.9.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

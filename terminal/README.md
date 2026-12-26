@@ -1,0 +1,28 @@
+# Research-terminal
+
+Lokal markedsterminal med kommandolinje og fire paneler. Gratis kilder, ingen API-nøgler, ingen installation ud over Python 3.10+.
+
+    cd terminal
+    python3 server.py        # åbn http://127.0.0.1:8765
+
+På Windows: kør også `pip install tzdata` én gang.
+
+Skriv `KBH GP`, `NOVO-B.CO FA`, `WEI` eller et selskabsnavn. `HELP` viser alle funktioner.
+
+| Område | Koder |
+|---|---|
+| Marked | MON WEI CMD FX GC ECO IMAP TOP EVTS EQS |
+| Selskab | GP DES FA EE CN FIL HDS SI OMON COMP HP |
+| Research | TEST PORT FNG AUD |
+
+## Dine egne data
+`data/` er udeladt af git. Læg testloggen i `data/tests.json`. Overvågningsliste og grupper står i `config.json`.
+`python3 research.py collect` (ca. 2-4 min) bygger grundlaget for `AUD`.
+
+## Grænser
+- Yahoo er uofficiel, kan være forsinket og kan ændre sig uden varsel. Egnet til research, ikke til handel.
+- SEC beder automatiske klienter om kontaktinfo. Sæt selv miljøvariablen `SEC_USER_AGENT`, hvis du vil oplyse den.
+- Consensus i `EE`, `FNG` og `AUD` er set bagud og erstatter aldrig snapshots fra før publicering.
+- Terminalen kan ikke sende ordrer og lytter kun på din egen maskine.
+
+Test: `python3 -m unittest test_terminal`. Grafer: TradingView Lightweight Charts (Apache-2.0, `static/vendor`).
