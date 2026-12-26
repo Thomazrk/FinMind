@@ -18,6 +18,7 @@ Skriv `KBH GP`, `NOVO-B.CO FA`, `WEI` eller et selskabsnavn. `HELP` viser alle f
 ## Dine egne data
 `data/` er udeladt af git. Læg testloggen i `data/tests.json`. Overvågningsliste og grupper står i `config.json`.
 `python3 research.py collect` (ca. 2-4 min) bygger grundlaget for `AUD`.
+Tilføj `SPSM` (SmallCap 600) eller `SPY` (S&P 500) for at køre samme regel på et andet univers.
 
 ## Grænser
 - Yahoo er uofficiel, kan være forsinket og kan ændre sig uden varsel. Egnet til research, ikke til handel.

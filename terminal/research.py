@@ -2,6 +2,7 @@
 
     python3 research.py collect   # ca. 4 min: SEC-tidsstempler, Yahoo-surprise og kurser for 400 selskaber
     python3 research.py report    # regner på det indsamlede
+    Tilføj SPY eller SPSM for S&P 500 eller SmallCap 600 med samme regel (MDY er standard).
 
 BIAS, som ikke kan regnes væk her:
 - Consensus er Yahoos historik set i dag, ikke et snapshot fra før publicering.
@@ -74,9 +75,13 @@ def closes(symbol):
     return {b["t"]: b["c"] for b in s.chart(symbol, "2y")["bars"]}
 
 
-def collect():
-    uni = s.mdy_holdings()
-    bench = closes("MDY")
+def path(kind, etf):
+    return DATA / (f"{kind}.json" if etf == "MDY" else f"{kind}-{etf}.json")
+
+
+def collect(etf="MDY"):
+    uni = s.etf_holdings(etf)
+    bench = closes(etf)
 
     def one(h):
         sym = h["symbol"]
@@ -102,7 +107,7 @@ def collect():
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(one, uni["holdings"]))
     DATA.mkdir(exist_ok=True)
-    (DATA / "events.json").write_text(json.dumps(
+    path("events", etf).write_text(json.dumps(
         {"collected": datetime.now(timezone.utc).isoformat(), "asof": uni["asof"], "result": res}))
     print("selskaber", len(res), "fejl", [(r["symbol"], r["error"]) for r in res if "error" in r][:20],
           "begivenheder", sum(len(r.get("events", [])) for r in res))
@@ -144,8 +149,8 @@ def signed(events, h, thr=THRESHOLD, side=0, cost=COST):
     return out
 
 
-def report():
-    raw = json.loads((DATA / "events.json").read_text())
+def report(etf="MDY"):
+    raw = json.loads(path("events", etf).read_text())
     ev = [e for r in raw["result"] for e in r.get("events", [])]
     sig = [e for e in ev if abs(e["surprise"]) >= THRESHOLD]
     hours = {"før åbning": 0, "i handelstid": 0, "efter luk, før kl. 17": 0, "efter kl. 17": 0}
@@ -187,11 +192,14 @@ def report():
            "short_only": {str(h): stats(signed(ev, h, side=-1)) for h in HORIZONS},
            "robust": {str(t): {str(h): stats(signed(ev, h, t)) for h in HORIZONS} for t in (.05, .10, .15, .20, .30)},
            "power": pw}
-    (DATA / "audit.json").write_text(json.dumps(out, indent=1))
+    path("audit", etf).write_text(json.dumps(out, indent=1))
     return out
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["collect"]:
-        collect()
-    print(json.dumps(report(), indent=1, ensure_ascii=False))
+    fund = sys.argv[2].upper() if len(sys.argv) > 2 else "MDY"
+    if fund not in ("MDY", "SPY", "SPSM"):
+        sys.exit("Vælg MDY, SPY eller SPSM")
+    if sys.argv[1:2] == ["collect"]:
+        collect(fund)
+    print(json.dumps(report(fund), indent=1, ensure_ascii=False))

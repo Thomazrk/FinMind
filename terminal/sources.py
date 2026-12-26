@@ -253,10 +253,10 @@ def options(symbol, expiry=None):
 
 # ---------------------------------------------------------------- Univers
 @cached(6 * 3600)
-def mdy_holdings():
-    """Aktuel MDY-beholdning fra State Street. NB: ikke nødvendigvis lig den frosne liste i Test C."""
+def etf_holdings(etf):
+    """Aktuel beholdning i en State Street-ETF. NB: MDY er ikke nødvendigvis lig den frosne liste i Test C."""
     z = zipfile.ZipFile(io.BytesIO(fetch("https://www.ssga.com/library-content/products/fund-data/etfs/us/"
-                                         "holdings-daily-us-en-mdy.xlsx")))
+                                         f"holdings-daily-us-en-{etf.lower()}.xlsx")))
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     shared = []
     if "xl/sharedStrings.xml" in z.namelist():
@@ -279,6 +279,10 @@ def mdy_holdings():
             out.append({"symbol": re.sub(r"[./]", "-", t), "name": r.get(col["Name"]),
                         "weight": float(r.get(col["Weight"]) or 0)})
     return {"asof": asof.replace("As of", "").strip(), "holdings": out, "source": "State Street"}
+
+
+def mdy_holdings():
+    return etf_holdings("MDY")
 
 
 # ---------------------------------------------------------------- SEC
