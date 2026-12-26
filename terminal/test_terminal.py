@@ -4,6 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+import blend
 import dk_drift as dk
 import index_drift as ix
 import insider as ins
@@ -313,6 +314,16 @@ class PaperD(unittest.TestCase):
         self.assertEqual(pd_.seal(log), a)
         log["periods"][0]["excess"] = .01
         self.assertNotEqual(pd_.seal(log), a)
+
+
+class Blend(unittest.TestCase):
+    def test_alpha_ignores_pure_market_exposure(self):
+        x = [math.sin(n) / 20 for n in range(120)]
+        noise = [math.cos(n * 7) / 200 for n in range(120)]
+        a = blend.alpha([.01 + 1.5 * v + e for v, e in zip(x, noise)], x)
+        self.assertAlmostEqual(a["alpha_year"], .12, 2)
+        self.assertAlmostEqual(a["beta"], 1.5, 1)
+        self.assertLess(abs(blend.alpha([2 * v + e for v, e in zip(x, noise)], x)["t"]), 2)
 
 
 if __name__ == "__main__":
