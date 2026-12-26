@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from unittest import mock
 
 import insider as ins
+import insider_open as io_
 import research as r
 import server
 import sources as s
@@ -149,6 +150,22 @@ class Insider(unittest.TestCase):
         x = ins.evaluate(stocks)[0]
         self.assertAlmostEqual(x["idx60"], .5 - ins.COST)
         self.assertAlmostEqual(x["ctl60"], -ins.COST)
+
+
+class InsiderOpen(unittest.TestCase):
+    def test_first_open_strictly_after(self):
+        for pub, want in (("2026-12-22T14:29:00Z", "2026-12-22"), ("2026-12-22T14:30:00Z", "2026-12-23"),
+                          ("2026-12-22T22:00:00Z", "2026-12-23"), ("2026-12-24T22:00:00Z", "2026-12-28")):
+            self.assertEqual(DAYS[io_.open_index(DAYS, utc(pub))], want)
+
+    def test_gap_is_not_counted_as_gain(self):
+        flat = {d: [100, 100] for d in DAYS}
+        x = {**flat, "2026-12-23": [110, 111.1]}
+        b = [{"day": "2026-12-21", "who": w, "pub": "2026-12-22T22:00:00Z", "value": 20_000} for w in "AB"]
+        got = io_.evaluate({"SPY": {"fund": None}, "X": {"fund": "SPY", "buys": b}}, {"SPY": flat, "X": x})[0]
+        self.assertAlmostEqual(got["gap"], .10)
+        self.assertAlmostEqual(got["idx"], .01 - .002)
+        self.assertIsNone(got["ctl"])
 
 
 if __name__ == "__main__":
