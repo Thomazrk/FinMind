@@ -36,7 +36,9 @@ UNIVERSE = Path(__file__).parent / "dk_universe.json"
 
 def prices(sym):
     d = s.yahoo("/v8/finance/chart/" + sym, crumb=False, period1=1306886400, period2=1798243200, interval="1d")
-    x = d["chart"]["result"][0]
+    x = (d["chart"]["result"] or [{}])[0]
+    if not x.get("timestamp") or not x["indicators"].get("adjclose"):
+        raise s.SourceError("ingen justerede kurser")
     q, adj, off = x["indicators"]["quote"][0], x["indicators"]["adjclose"][0]["adjclose"], x["meta"].get("gmtoffset", 0)
     return {datetime.fromtimestamp(t + off, r.timezone.utc).date().isoformat(): [a, c * (v or 0)]
             for t, a, c, v in zip(x["timestamp"], adj, q["close"], q["volume"]) if a and c}
