@@ -8,6 +8,7 @@ import dk_drift as dk
 import index_drift as ix
 import insider as ins
 import insider_open as io_
+import momentum as mo
 import nordic_drift as nd
 import research as r
 import server
@@ -248,6 +249,16 @@ class Guidance(unittest.TestCase):
             raise s.SourceError("HTTP 429")
         with mock.patch.object(s, "fetch_json", down), mock.patch.object(s, "_sec_rate"), self.assertRaises(s.SourceError):
             s.guidance("2026-11-01", "2026-11-08")
+
+
+class Momentum(unittest.TestCase):
+    def test_reads_only_first_table_and_picks_large_winners(self):
+        row = ",".join(str(n) for n in range(25))
+        port = mo.table(f"titel\n,a,b\n202001,{row}\n202002,{row.replace('24', '-99.99')}\n\nEqual\n202001,{row}\n")
+        self.assertEqual(len(port), 2)
+        x = mo.excess(port, {"202001": [.01, 0, 0, .002], "202002": [.01, 0, 0, .002]})
+        self.assertEqual(list(x), ["202001"])
+        self.assertAlmostEqual(x["202001"], (.19 + .24) / 2 - .012 - .0007)
 
 
 if __name__ == "__main__":
