@@ -1,9 +1,10 @@
 """Kør: python3 -m unittest test_terminal   (ingen netadgang nødvendig)"""
 import math
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+import dk_drift as dk
 import insider as ins
 import insider_open as io_
 import research as r
@@ -166,6 +167,35 @@ class InsiderOpen(unittest.TestCase):
         self.assertAlmostEqual(got["gap"], .10)
         self.assertAlmostEqual(got["idx"], .01 - .002)
         self.assertIsNone(got["ctl"])
+
+
+class DkDrift(unittest.TestCase):
+    def market(self, path):
+        days = [(datetime(2020, 1, 1) + timedelta(i)).date().isoformat() for i in range(200)]
+        px = {f"BIG{i}": {d: [100, 9e6] for d in days} for i in range(25)}
+        px.update({f"S{i}": {d: [100, 2e5] for d in days} for i in range(8)})
+        px["X"] = {d: [path(i), 2e5] for i, d in enumerate(days)}
+        px["TYND"] = {d: [100, 1e3] for d in days}
+        return dk.Market(px), days
+
+    def test_enters_day_after_reaction_and_ignores_the_jump(self):
+        m, days = self.market(lambda i: 100 if i < 100 else 110 if i < 102 else 121)
+        for hour, day in ((8, 100), (18, 99)):
+            x = dk.evaluate(m, [("X", datetime.fromisoformat(days[day]).replace(hour=hour))])[0]
+            self.assertEqual(x["entry"], days[101])
+            self.assertAlmostEqual(x["react"], .10)
+            self.assertAlmostEqual(x[60], .10)
+
+    def test_groups_exclude_large_and_illiquid(self):
+        m, _ = self.market(lambda i: 100)
+        big, small = m.groups(100)
+        self.assertEqual((len(big), len(small)), (25, 9))
+        self.assertNotIn("TYND", small)
+
+    def test_duplicate_reports_count_once(self):
+        rep = [{"co": "A", "t": t} for t in ("2020-02-01 08:00:00", "2020-02-01 08:01:00", "2020-02-10 09:00:00",
+                                             "2020-05-01 08:00:00")]
+        self.assertEqual([t.month for _, t in dk.events(rep, {"A": "X"})], [2, 5])
 
 
 if __name__ == "__main__":
