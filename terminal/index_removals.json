@@ -242,6 +242,11 @@
 "date": "2022-09-19"
 },
 {
+"symbol": "SLQT",
+"name": "SelectQuote",
+"date": "2022-10-03"
+},
+{
 "symbol": "UFI",
 "name": "Unifi",
 "date": "2022-11-02"
@@ -1193,12 +1198,6 @@
 "name": "SunPower",
 "date": "2024-08-09",
 "why": "konkurs/likvidation"
-},
-{
-"symbol": "SLQT",
-"name": "SelectQuote",
-"date": "2022-10-03",
-"why": "omdøbt"
 },
 {
 "symbol": "CMO",
