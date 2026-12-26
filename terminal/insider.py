@@ -20,7 +20,6 @@ sammenligning er den mest troværdige. Yahoo mærker ikke 10b5-1-planer, og uken
 import json
 import statistics as st
 import sys
-from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -117,7 +116,6 @@ def monthly(rows):
 
 def evaluate(stocks, horizons=HORIZONS, buyers=BUYERS, min_value=MIN_VALUE):
     days = list(stocks["SPY"]["px"])
-    idx = {d: i for i, d in enumerate(days)}
     px = {k: [v["px"].get(d) for d in days] for k, v in stocks.items() if v.get("px")}
     sig = []
     for k, v in stocks.items():
