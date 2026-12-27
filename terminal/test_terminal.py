@@ -16,6 +16,7 @@ import insider_open as io_
 import momentum as mo
 import nordic_drift as nd
 import nordic_momentum as nm
+import orb
 import paper_d as pd_
 import research as r
 import server
@@ -378,6 +379,27 @@ class Analyst(unittest.TestCase):
         self.assertEqual(an.judge(log), "BESTÅET")
         self.assertEqual(an.judge({"cases": [{**q, "20": -q["20"]} for q in x]}), "STOPPET: gav tab")
         self.assertEqual(an.judge({"cases": [{**x[0], "20": None}] + x}), "Kører")
+
+
+class Orb(unittest.TestCase):
+    def day(self, *after):
+        flat = [(100, 101, 99, 100)] * 3 + [(100, 102, 100, 102)]
+        return flat + list(after) + [(102, 102.5, 101.5, 102)] * (78 - 4 - len(after))
+
+    def test_breakout_rule(self):
+        self.assertIsNone(orb.trade([(100, 101, 99, 100)] * 78))
+        self.assertEqual(orb.trade(self.day())[1:], (3, 76, "luk"))
+        x = orb.trade(self.day((102, 104, 102, 104)))
+        self.assertEqual(x[3], "mål")
+        self.assertAlmostEqual(x[0], 2 / 102)
+        self.assertEqual(orb.trade(self.day((102, 105, 99, 104)))[3], "stop")  # begge i samme bar
+        self.assertAlmostEqual(orb.trade(self.day((98, 98, 97, 98)))[0], -4 / 102)  # gab gennem stoppet
+
+    def test_short_mirrors_long(self):
+        down = [(200 - o, 200 - lo, 200 - h, 200 - c) for o, h, lo, c in self.day((102, 104, 102, 104))]
+        x = orb.trade(down, -1)
+        self.assertEqual(x[3], "mål")
+        self.assertAlmostEqual(x[0], 2 / 98)
 
 
 if __name__ == "__main__":
